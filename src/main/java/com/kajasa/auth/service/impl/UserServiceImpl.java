@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Implementación del servicio encargado de gestionar los usuarios
  * del sistema de autenticación de KajaSA.
- *
+ * <p>
  * Contiene la lógica de negocio relacionada con el registro,
  * consulta y actualización del estado de los usuarios.
  */
@@ -37,7 +37,7 @@ public class UserServiceImpl implements UserService {
 
     /**
      * Registra un nuevo usuario en el sistema.
-     *
+     * <p>
      * Normaliza el correo electrónico, verifica que no esté registrado,
      * codifica la contraseña y crea el usuario con estado
      * PENDING_VERIFICATION.
@@ -104,7 +104,7 @@ public class UserServiceImpl implements UserService {
 
     /**
      * Obtiene la información de un usuario mediante su correo electrónico.
-     *
+     * <p>
      * Normaliza el correo electrónico antes de realizar la consulta.
      *
      * @param email correo electrónico del usuario.
@@ -133,10 +133,10 @@ public class UserServiceImpl implements UserService {
 
     /**
      * Actualiza el estado de un usuario mediante su identificador.
-     *
+     * <p>
      * Valida que la transición entre el estado actual y el nuevo estado
      * esté permitida antes de realizar la actualización.
-     *
+     * <p>
      * La activación de usuarios pendientes de verificación debe realizarse
      * exclusivamente mediante el proceso de verificación del correo electrónico.
      *
@@ -144,7 +144,7 @@ public class UserServiceImpl implements UserService {
      * @param status nuevo estado que se desea asignar al usuario.
      * @return DTO con la información actualizada del usuario.
      * @throws ResourceNotFoundException si no existe un usuario con el identificador proporcionado.
-     * @throws ConflictException si la transición de estado no está permitida.
+     * @throws ConflictException         si la transición de estado no está permitida.
      */
     @Transactional
     @Override

@@ -52,6 +52,9 @@ public class EmailCodeEntity {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "expires_at", nullable = false)
+    private Instant expireInstant;
+
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 

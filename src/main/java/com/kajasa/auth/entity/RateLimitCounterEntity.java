@@ -45,9 +45,6 @@ public class RateLimitCounterEntity {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    protected RateLimitCounterEntity() {
-    }
-
     @PrePersist
     protected void onCreate() {
         Instant now = Instant.now();
