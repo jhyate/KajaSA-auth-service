@@ -19,7 +19,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class EmailTemplateServiceImplTest {
 
-    private static final String USER_NAME = "Carlos";
     private static final String VERIFICATION_CODE = "123456";
     private static final int EXPIRATION_MINUTES = 10;
 
@@ -55,7 +54,7 @@ class EmailTemplateServiceImplTest {
         )).thenReturn(EXPECTED_HTML);
 
         emailTemplateService.renderVerificationEmail(
-                USER_NAME,
+                VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );
 
