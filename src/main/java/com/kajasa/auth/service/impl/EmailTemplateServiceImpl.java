@@ -48,7 +48,7 @@ public class EmailTemplateServiceImpl implements EmailTemplateService {
         context.setVariable("verificationCode", verificationCode);
         context.setVariable("expirationMinutes", expirationMinutes);
 
-        String emailContent = springTemplateEngine.process("verification-email", context);
+        String emailContent = springTemplateEngine.process("email-verification", context);
 
         log.debug("Plantilla de correo de verificación procesada correctamente.");
 
