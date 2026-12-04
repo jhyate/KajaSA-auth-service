@@ -42,7 +42,7 @@ public class EmailCodeServiceImpl implements EmailCodeService {
 
     private final ApplicationEventPublisher applicationEventPublisher;
 
-    private SecureRandom secureRandom = new SecureRandom();
+    private final SecureRandom secureRandom = new SecureRandom();
 
     /**
      * Genera y envía un código de verificación al correo electrónico del usuario.
@@ -118,6 +118,31 @@ public class EmailCodeServiceImpl implements EmailCodeService {
 
     @Override
     public void verifyEmailCode(UUID userId, String code) {
+
+        log.debug("Inicia el proceso de verificación del código USER: {}", userId);
+
+        UserEntity user = userRepository.findByIdAndStatusForUpdate(userId, UserStatus.PENDING_VERIFICATION)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "No fue posible encontrar el registro solicitado."
+                ));
+
+        EmailCodeEntity emailCodeEntity = emailCodeRepository.findByUserIdAndStatusForUpdate(userId, EmailCodeStatus.ACTIVE)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "No fue posible encontrar el registro solicitado."
+                ));
+
+        if (emailCodeEntity.getExpireAt().isBefore(Instant.now())) {
+            emailCodeEntity.setStatus(EmailCodeStatus.EXPIRED);
+            emailCodeRepository.save(emailCodeEntity);
+
+            log.debug("El código de verificación ha expirado para el usuario: {}", userId);
+
+            throw new ConflictException("El código de verificación ha expirado.");
+        }
+
+        if (hmacService.verifyHmac(emailCodeEntity.getCodeHmac(), code)) {
+
+        }
 
     }
 }

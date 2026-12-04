@@ -47,4 +47,12 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID> {
             """)
     Optional<UserEntity> findByIdForUpdate(@Param("userId") UUID userId);
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+                SELECT user
+                FROM UserEntity user
+                WHERE user.id = :userId AND user.status = :status
+            """)
+    Optional<UserEntity> findByIdAndStatusForUpdate(@Param("userId") UUID userId, @Param("status") UserStatus status);
+
 }
