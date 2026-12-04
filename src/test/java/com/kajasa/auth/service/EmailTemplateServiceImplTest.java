@@ -40,7 +40,6 @@ class EmailTemplateServiceImplTest {
         )).thenReturn(EXPECTED_HTML);
 
         String result = emailTemplateService.renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );
@@ -57,40 +56,12 @@ class EmailTemplateServiceImplTest {
 
         emailTemplateService.renderVerificationEmail(
                 USER_NAME,
-                VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );
 
         verify(springTemplateEngine).process(
                 eq("email-verification"),
                 any(Context.class)
-        );
-    }
-
-    @Test
-    void shouldIncludeUserNameInTemplateContext() {
-        when(springTemplateEngine.process(
-                any(String.class),
-                any(Context.class)
-        )).thenReturn(EXPECTED_HTML);
-
-        emailTemplateService.renderVerificationEmail(
-                USER_NAME,
-                VERIFICATION_CODE,
-                EXPIRATION_MINUTES
-        );
-
-        ArgumentCaptor<Context> contextCaptor =
-                ArgumentCaptor.forClass(Context.class);
-
-        verify(springTemplateEngine).process(
-                eq("email-verification"),
-                contextCaptor.capture()
-        );
-
-        assertEquals(
-                USER_NAME,
-                contextCaptor.getValue().getVariable("userName")
         );
     }
 
@@ -102,7 +73,6 @@ class EmailTemplateServiceImplTest {
         )).thenReturn(EXPECTED_HTML);
 
         emailTemplateService.renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );
