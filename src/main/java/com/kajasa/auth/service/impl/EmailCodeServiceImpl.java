@@ -6,6 +6,7 @@ import com.kajasa.auth.entity.UserEntity;
 import com.kajasa.auth.enums.EmailCodeStatus;
 import com.kajasa.auth.enums.RateLimitCounterAction;
 import com.kajasa.auth.enums.UserStatus;
+import com.kajasa.auth.event.VerificationEmailEvent;
 import com.kajasa.auth.exception.ConflictException;
 import com.kajasa.auth.exception.ResourceNotFoundException;
 import com.kajasa.auth.repository.EmailCodeRepository;
@@ -107,6 +108,11 @@ public class EmailCodeServiceImpl implements EmailCodeService {
 
         emailCodeRepository.save(emailCodeEntity);
 
+        applicationEventPublisher.publishEvent(
+                new VerificationEmailEvent(
+                        user.getEmail(),
+                        code,
+                        emailCodeProperties.expirationMinutes()));
 
     }
 
