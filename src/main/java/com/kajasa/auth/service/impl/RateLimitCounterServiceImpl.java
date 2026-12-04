@@ -183,6 +183,31 @@ public class RateLimitCounterServiceImpl implements RateLimitCounterService {
     }
 
     /**
+     * Valida y registra una solicitud de un usuario dentro de una única
+     * transacción, garantizando la atomicidad de ambas operaciones.
+     *
+     * <p>Comprueba las restricciones de cooldown y cantidad máxima de
+     * solicitudes permitidas. Si la validación es exitosa, registra la
+     * solicitud y actualiza el contador correspondiente.</p>
+     *
+     * @param userId identificador único del usuario.
+     * @param action tipo de acción cuya solicitud se desea validar y registrar.
+     * @throws ResourceNotFoundException si el usuario no existe.
+     * @throws ConflictException         si el cooldown permanece activo o se
+     *                                   alcanzó el máximo de solicitudes permitido.
+     */
+    @Transactional
+    @Override
+    public void validateAndRegisterRequest(UUID userId, RateLimitCounterAction action) {
+        log.debug("Iniciando validación y registro de solicitud. UserId: {}, Action: {}", userId, action);
+
+        validateRequestLimit(userId, action);
+        registerRequest(userId, action);
+
+        log.debug("Validación y registro de solicitud completados. UserId: {}, Action: {}", userId, action);
+    }
+
+    /**
      * Obtiene la configuración de límites de solicitudes correspondiente
      * al tipo de acción recibido.
      *

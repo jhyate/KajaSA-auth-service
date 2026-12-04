@@ -12,7 +12,9 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @EnableConfigurationProperties({
-        RateLimitProperties.class
+        RateLimitProperties.class,
+        MailProperties.class,
+        VerificationMailProperties.class
 })
 public class RateLimitConfig {
 }

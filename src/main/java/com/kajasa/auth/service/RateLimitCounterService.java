@@ -14,4 +14,6 @@ public interface RateLimitCounterService {
     void validateRequestLimit(UUID userId, RateLimitCounterAction action);
 
     void registerRequest(UUID userId, RateLimitCounterAction action);
+
+    void validateAndRegisterRequest(UUID userId, RateLimitCounterAction action);
 }
