@@ -33,18 +33,16 @@ public class EmailTemplateServiceImpl implements EmailTemplateService {
      * en la plantilla Thymeleaf, generando el contenido HTML que posteriormente
      * será utilizado por el servicio de envío de correos.</p>
      *
-     * @param userName          nombre del usuario que recibirá el correo.
      * @param verificationCode  código numérico de verificación.
      * @param expirationMinutes tiempo de vigencia del código en minutos.
      * @return contenido HTML generado a partir de la plantilla.
      */
     @Override
-    public String renderVerificationEmail(String userName, String verificationCode, int expirationMinutes) {
+    public String renderVerificationEmail(String verificationCode, int expirationMinutes) {
 
         log.debug("Iniciando procesamiento de la plantilla de correo de verificación.");
 
         Context context = new Context();
-        context.setVariable("userName", userName);
         context.setVariable("verificationCode", verificationCode);
         context.setVariable("expirationMinutes", expirationMinutes);
 

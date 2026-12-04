@@ -2,5 +2,5 @@ package com.kajasa.auth.service;
 
 public interface EmailTemplateService {
 
-    String renderVerificationEmail(String userName, String verificationCode, int expirationMinutes);
+    String renderVerificationEmail(String verificationCode, int expirationMinutes);
 }

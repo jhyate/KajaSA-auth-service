@@ -62,6 +62,8 @@ public class EmailCodeServiceImpl implements EmailCodeService {
     @Override
     public void sendVerificationCode(UUID userId) {
 
+        secureRandom = new SecureRandom();
+
         log.debug("Inicia el proceso de generación del código: {}", userId);
 
         UserEntity user = userRepository.findByIdAndStatus(userId, UserStatus.PENDING_VERIFICATION)

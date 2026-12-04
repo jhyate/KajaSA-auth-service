@@ -24,7 +24,6 @@ import static org.mockito.Mockito.when;
 class VerificationEmailEventListenerTest {
 
     private static final String RECIPIENT = "usuario@kajasa.com";
-    private static final String USER_NAME = "Carlos";
     private static final String VERIFICATION_CODE = "123456";
     private static final int EXPIRATION_MINUTES = 10;
     private static final String EMAIL_SUBJECT = "Verifica tu cuenta KajaSA";
@@ -49,7 +48,6 @@ class VerificationEmailEventListenerTest {
     void setUp() {
         verificationEmailEvent = new VerificationEmailEvent(
                 RECIPIENT,
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );
@@ -60,7 +58,6 @@ class VerificationEmailEventListenerTest {
     void shouldRenderTemplateAndSendVerificationEmail() {
 
         when(emailTemplateService.renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         )).thenReturn(HTML_CONTENT);
@@ -72,7 +69,6 @@ class VerificationEmailEventListenerTest {
         );
 
         verify(emailTemplateService).renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );
@@ -91,7 +87,6 @@ class VerificationEmailEventListenerTest {
     void shouldHandleEmailSendingException() {
 
         when(emailTemplateService.renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         )).thenReturn(HTML_CONTENT);
@@ -114,7 +109,6 @@ class VerificationEmailEventListenerTest {
         );
 
         verify(emailTemplateService).renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );
@@ -131,7 +125,6 @@ class VerificationEmailEventListenerTest {
     void shouldNotSendEmailWhenTemplateGenerationFails() {
 
         when(emailTemplateService.renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         )).thenThrow(new EmailSendingException(
@@ -146,7 +139,6 @@ class VerificationEmailEventListenerTest {
         );
 
         verify(emailTemplateService).renderVerificationEmail(
-                USER_NAME,
                 VERIFICATION_CODE,
                 EXPIRATION_MINUTES
         );

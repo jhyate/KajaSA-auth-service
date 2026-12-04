@@ -8,13 +8,11 @@ package com.kajasa.auth.event;
  * el código de verificación.</p>
  *
  * @param recipient dirección de correo electrónico del destinatario.
- * @param userName nombre del usuario.
  * @param verificationCode código numérico de verificación.
  * @param expirationMinutes tiempo de vigencia del código en minutos.
  */
 public record VerificationEmailEvent(
         String recipient,
-        String userName,
         String verificationCode,
         int expirationMinutes
 ) {

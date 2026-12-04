@@ -50,7 +50,6 @@ public class VerificationEmailEventListener {
         try {
             String templateContent = emailTemplateService
                     .renderVerificationEmail(
-                            event.userName(),
                             event.verificationCode(),
                             event.expirationMinutes());
 
